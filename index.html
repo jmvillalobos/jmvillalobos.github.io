@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VillalobosLab | Genómica Funcional para la Bioprospección</title>
+<meta name="description" content="Laboratorio de Genómica Funcional para la Bioprospección, Institute for Obesity Research, Tecnológico de Monterrey. Genómica de hongos, metagenómica y microbioma.">
+<meta property="og:title" content="VillalobosLab">
+<meta property="og:description" content="Genómica de hongos, metagenómica y microbioma en el Tecnológico de Monterrey.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2312356b'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%238fbf6a' stroke-width='4'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..600&display=swap">
+<style>
+:root{
+  --marino:#12356b; --marino-hondo:#0c2650; --conidia:#8fbf6a; --tinta:#14202f;
+  --gris:#52607a; --niebla:#e8eff8; --enlace:#1a56a8; --micelio:#e9f1fb;
+  --margen:clamp(1.25rem,5vw,5rem);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1.5rem;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--tinta);background:#fff;font:400 1.0625rem/1.6 "Schibsted Grotesk",system-ui,sans-serif}
+html[lang=es] [lang=en],html[lang=en] [lang=es]{display:none}
+h1,h2,h3,p,ul,dl,dd{margin:0}
+ul{padding:0;list-style:none}
+a{color:var(--enlace);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--conidia);outline-offset:3px;border-radius:2px}
+h1,h2,h3{text-wrap:balance;line-height:1.12;letter-spacing:-.02em}
+h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:700}
+h3{font-size:1.35rem;font-weight:650;line-height:1.25;letter-spacing:-.01em}
+button{font:inherit;cursor:pointer}
+.salto{position:absolute;left:-999px}
+.salto:focus{left:1rem;top:1rem;background:#fff;padding:.5rem 1rem;z-index:9}
+
+/* portada */
+.portada{position:relative;overflow:hidden;background:var(--marino);color:#fff;min-height:min(100svh,54rem);display:flex;flex-direction:column}
+.barra{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:.5rem 2rem;align-items:center;justify-content:space-between;padding:1.4rem var(--margen)}
+.barra a{color:#fff;text-decoration:none}
+.barra a:hover{text-decoration:underline}
+.marca{font-weight:750;font-size:1.25rem;letter-spacing:-.02em}
+.barra nav{display:flex;flex-wrap:wrap;gap:.35rem 1.6rem;align-items:center}
+.idioma{background:none;border:1px solid #ffffff80;color:#fff;border-radius:2rem;min-height:2.25rem;padding:.2rem 1rem}
+.idioma:hover{background:#fff;color:var(--marino)}
+.lema{position:relative;z-index:1;margin:auto 0;padding:2rem var(--margen) 4rem;max-width:min(52rem,62%)}
+.lema h1{font-size:clamp(2.3rem,4.7vw,4.1rem);font-weight:750;letter-spacing:-.035em;line-height:1.05}
+.lema p{margin-top:1.6rem;max-width:34rem;font-size:1.15rem;color:#d8e5f6}
+.placa{position:absolute;top:50%;right:calc(min(46vw,46rem)*-.16);width:min(50vw,50rem);aspect-ratio:1;transform:translateY(-50%)}
+.placa canvas{width:100%;height:100%;display:block}
+.pulso{position:absolute;z-index:2;right:var(--margen);bottom:1.75rem;display:flex;align-items:center;gap:1rem;max-width:30rem}
+.pulso p{font-size:.9rem;line-height:1.4;color:#d8e5f6;text-align:right}
+.pulso button{flex:none;border:0;border-radius:2rem;background:#fff;color:var(--marino);font-weight:650;padding:.7rem 1.25rem;min-height:2.75rem}
+.pulso button:hover{background:var(--micelio)}
+.destello{position:absolute;inset:5%;border-radius:50%;background:#a9d0ff;opacity:0;pointer-events:none;mix-blend-mode:screen}
+.destello.si{animation:luz .9s ease-out}
+@keyframes luz{15%{opacity:.6}100%{opacity:0}}
+
+/* fotos */
+.grupo{margin:0}
+.grupo img{display:block;width:100%;height:auto;aspect-ratio:1.9;max-height:88vh;object-fit:cover;object-position:50% 70%}
+.grupo figcaption{padding:.9rem var(--margen) 0;color:var(--gris);font-size:.95rem}
+.fotos{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2.5rem;max-width:84rem}
+.fotos button{position:relative;padding:0;border:0;background:var(--niebla);border-radius:.5rem;overflow:hidden;cursor:zoom-in}
+.fotos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.visor{border:0;padding:0;margin:auto;background:none;color:#fff;max-width:94vw;max-height:96vh}
+.visor::backdrop{background:#08152cf2}
+.visor img{display:block;margin:auto;max-width:94vw;max-height:80vh;border-radius:.5rem}
+.visor div{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:center;padding-top:1rem}
+.visor p{flex:1 1 100%;text-align:center}
+.visor button{background:#fff;color:var(--marino);border:0;border-radius:2rem;min-height:2.75rem;padding:.4rem 1.2rem;font-weight:600}
+
+/* video */
+.divulgacion{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:2rem 4rem;align-items:center;padding-top:0}
+.video{position:relative;display:block;aspect-ratio:16/9;background:var(--marino);border-radius:.75rem;overflow:hidden}
+.video img,.video iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.play{position:absolute;left:50%;top:50%;width:5.5rem;height:5.5rem;margin:-2.75rem;border-radius:50%;background:#fff;display:grid;place-items:center;transition:transform .15s}
+.play svg{width:2rem;margin-left:.35rem;fill:var(--marino)}
+.video:hover .play{transform:scale(1.07)}
+.divulgacion p{margin-top:1rem;max-width:40ch}
+
+/* secciones */
+section{padding:clamp(4rem,9vw,7.5rem) var(--margen)}
+.linea{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:.75rem 4rem;padding:2.25rem 0;border-top:1px solid #cdd9e8}
+section.divulgacion{padding-top:0}
+.galeria{background:var(--niebla)}
+.investigacion h2{max-width:22ch;margin-bottom:3rem}
+.linea div{max-width:62ch}
+.linea p:last-child:not([lang]){margin-top:.7rem;font-size:.97rem}
+
+.publicaciones{background:var(--niebla)}
+.anio{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:.5rem 2rem;margin-top:2.75rem}
+.anio h3{font-size:1.6rem;font-weight:700;color:var(--marino);font-variant-numeric:tabular-nums}
+.anio li{max-width:78ch}
+.anio li+li{margin-top:1.5rem}
+.anio li a{font-weight:600;font-size:1.1rem;line-height:1.4;color:var(--tinta)}
+.anio li a:hover{color:var(--enlace)}
+.autores,.revista{display:block;color:var(--gris);font-size:.95rem;line-height:1.5;margin-top:.2rem}
+.autores b{color:var(--tinta);font-weight:650}
+.mas{margin:3rem 0 0;background:var(--marino);color:#fff;border:0;border-radius:2rem;padding:.8rem 1.5rem;font-weight:600;min-height:2.75rem}
+.mas:hover{background:var(--marino-hondo)}
+
+.equipo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:3rem 5rem}
+.equipo h2{grid-column:1/-1}
+.pi h3{font-size:1.6rem}
+.cargo{color:var(--gris)}
+.pi p:not(.cargo){margin-top:1rem;max-width:62ch}
+.pi{grid-column:1/-1;display:flex;gap:1.5rem;align-items:flex-start}
+.integrantes{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem 5rem;border-top:1px solid #cdd9e8;padding-top:3rem}
+.integrantes li{display:flex;gap:1.5rem;align-items:flex-start}
+.pi img,.integrantes img{flex:none;width:7.5rem;height:7.5rem;object-fit:cover;border-radius:50%;box-shadow:0 0 0 1px #cdd9e8}
+.integrantes p:not(.cargo){margin-top:.6rem}
+.colabora{grid-column:1/-1;margin-top:1rem}
+.colabora ul{margin-top:1.25rem;columns:17rem 3;column-gap:3rem}
+.colabora li{break-inside:avoid;padding-bottom:1rem;line-height:1.4}
+.colabora li span{display:block;color:var(--gris);font-size:.95rem}
+
+.contacto{background:var(--marino);color:#fff;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:2.5rem 5rem}
+.contacto a{color:#fff}
+.contacto p{max-width:54ch;color:#d8e5f6}
+.contacto h2+p{margin-top:1.25rem}
+.correo{display:inline-block;margin-top:1.75rem;font-size:clamp(1.2rem,2.6vw,1.8rem);font-weight:650;letter-spacing:-.015em;overflow-wrap:anywhere}
+.contacto address{font-style:normal;line-height:1.65;color:#d8e5f6}
+.contacto address a{display:inline-block;margin-top:1rem}
+
+@media (max-width:820px){
+  .grupo img{aspect-ratio:1.45}
+  .portada{min-height:0}
+  .lema{max-width:none;padding-top:1.5rem;padding-bottom:0}
+  .placa{position:relative;top:auto;right:auto;transform:none;width:min(92vw,30rem);margin:2rem auto 0}
+  .pulso{position:static;flex-direction:column;align-items:center;margin:.5rem auto 0;padding:0 var(--margen) 2.5rem}
+  .pulso p{text-align:center}
+  .pi,.integrantes li{flex-direction:column;gap:1rem}
+  .divulgacion,.integrantes,.linea,.equipo,.contacto,.anio{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.destello.si{animation:none}}
+</style>
+</head>
+<body>
+<a class="salto" href="#investigacion"><span lang="es">Ir al contenido</span><span lang="en">Skip to content</span></a>
+
+<header class="portada">
+  <div class="barra">
+    <a class="marca" href="#">VillalobosLab</a>
+    <nav aria-label="Principal">
+      <a href="#investigacion"><span lang="es">Investigación</span><span lang="en">Research</span></a>
+      <a href="#publicaciones"><span lang="es">Publicaciones</span><span lang="en">Publications</span></a>
+      <a href="#equipo"><span lang="es">Equipo</span><span lang="en">Team</span></a>
+      <a href="#galeria"><span lang="es">Galería</span><span lang="en">Gallery</span></a>
+      <a href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
+      <button class="idioma" id="idioma" type="button"><span lang="es">English</span><span lang="en">Español</span></button>
+    </nav>
+  </div>
+  <div class="lema">
+    <h1><span lang="es">Leemos genomas de hongos y microbiomas para encontrar genes, moléculas y cepas útiles</span><span lang="en">We read the genomes of fungi and microbiomes to find useful genes, molecules and strains</span></h1>
+    <p lang="es">Somos el Laboratorio de Genómica Funcional para la Bioprospección, en el Institute for Obesity Research del Tecnológico de Monterrey.</p>
+    <p lang="en">We are the Functional Genomics for Bioprospecting Laboratory, at the Institute for Obesity Research, Tecnológico de Monterrey.</p>
+  </div>
+  <div class="placa" aria-hidden="true"><canvas id="placa"></canvas><div class="destello" id="destello"></div></div>
+  <div class="pulso">
+    <p lang="es">Simulación de una colonia de <i>Trichoderma</i>. Un pulso de luz azul la hace producir un anillo de esporas.</p>
+    <p lang="en">Simulated <i>Trichoderma</i> colony. A pulse of blue light makes it produce a ring of spores.</p>
+    <button type="button" id="pulso"><span lang="es">Dar luz</span><span lang="en">Give light</span></button>
+  </div>
+</header>
+
+<main>
+<figure class="grupo">
+  <img src="fotos/grupo.jpg" width="2000" height="1050" alt="Integrantes del laboratorio en una terraza, con el Cerro de la Silla al fondo">
+  <figcaption><span lang="es">El VillalobosLab en Monterrey, con el Cerro de la Silla al fondo.</span><span lang="en">VillalobosLab in Monterrey, with Cerro de la Silla in the background.</span></figcaption>
+</figure>
+
+<section class="investigacion" id="investigacion">
+  <h2><span lang="es">Qué investigamos</span><span lang="en">What we study</span></h2>
+
+  <article class="linea">
+    <h3><span lang="es">Qué hace cada gen en un hongo filamentoso</span><span lang="en">What each gene does in a filamentous fungus</span></h3>
+    <div>
+      <p lang="es">Buena parte de los genes de los hongos filamentosos no tiene función conocida. Con colegas de Cornell y UC Berkeley construimos en <i>Trichoderma atroviride</i> una biblioteca de 83,311 inserciones con código de barras que interrumpe 5,331 de sus 11,863 genes. Con ella medimos el efecto de miles de mutaciones en un solo experimento.</p>
+      <p lang="en">Many genes in filamentous fungi have no known function. With colleagues at Cornell and UC Berkeley we built a library of 83,311 barcoded insertions in <i>Trichoderma atroviride</i> that disrupts 5,331 of its 11,863 genes. It lets us measure the effect of thousands of mutations in a single experiment.</p>
+      <p><a href="https://doi.org/10.1073/pnas.2616888123"><span lang="es">Leer el artículo en PNAS, 2026</span><span lang="en">Read the paper in PNAS, 2026</span></a></p>
+    </div>
+  </article>
+
+  <article class="linea">
+    <h3><span lang="es">Biocontrol y metabolitos fúngicos</span><span lang="en">Biocontrol and fungal metabolites</span></h3>
+    <div>
+      <p lang="es">Aislamos y secuenciamos hongos mexicanos para descubrir los compuestos con los que compiten. <i>Trichoderma harzianum</i> T9 viene del suelo alcalino del desierto de Nuevo León y controla patógenos de la fresa mejor que las otras cepas de <i>Trichoderma</i> con las que la comparamos.</p>
+      <p lang="en">We isolate and sequence Mexican fungi to uncover the compounds they compete with. <i>Trichoderma harzianum</i> T9 comes from alkaline desert soil in Nuevo León and controls strawberry pathogens better than the other <i>Trichoderma</i> strains we compared it with.</p>
+      <p><a href="https://doi.org/10.1038/s41598-025-33347-2"><span lang="es">Leer el artículo en Scientific Reports, 2026</span><span lang="en">Read the paper in Scientific Reports, 2026</span></a></p>
+    </div>
+  </article>
+
+  <article class="linea">
+    <h3><span lang="es">Microbios de las bebidas fermentadas</span><span lang="en">Microbes in fermented beverages</span></h3>
+    <div>
+      <p lang="es">El pozol y el pulque guardan comunidades microbianas con potencial probiótico. A partir de metagenomas de pozol, pulque, kombucha y kéfir reconstruimos 77 genomas y diseñamos por computadora una comunidad sintética de seis miembros.</p>
+      <p lang="en">Pozol and pulque, two traditional Mexican drinks, hold microbial communities with probiotic potential. From metagenomes of pozol, pulque, kombucha and kefir we reconstructed 77 genomes and designed a six-member synthetic community in silico.</p>
+      <p><a href="https://doi.org/10.64898/2026.07.22.740150"><span lang="es">Leer el preprint en bioRxiv, 2026</span><span lang="en">Read the preprint on bioRxiv, 2026</span></a></p>
+    </div>
+  </article>
+
+  <article class="linea">
+    <h3><span lang="es">Microbioma humano y enfermedad metabólica</span><span lang="en">Human microbiome and metabolic disease</span></h3>
+    <div>
+      <p lang="es">Estudiamos cómo se comunican los microbios con su hospedero y qué cambia en la obesidad. Usamos datos metagenómicos de pacientes para construir modelos que predigan enfermedades metabólicas.</p>
+      <p lang="en">We study how microbes communicate with their host and what changes in obesity. We use metagenomic data from patients to build models that predict metabolic disease.</p>
+    </div>
+  </article>
+
+  <article class="linea">
+    <h3><span lang="es">Genomas de cultivos y de sus patógenos</span><span lang="en">Genomes of crops and their pathogens</span></h3>
+    <div>
+      <p lang="es">Trabajamos con los genomas de cultivos de origen mexicano, como el agave y la papaya, y de los hongos que los enferman. Nuestro ensamblado de <i>Fusarium chlamydosporum</i>, aislado de suelo de zarzamora, es el genoma de referencia de la especie en el NCBI.</p>
+      <p lang="en">We work on the genomes of crops of Mexican origin, such as agave and papaya, and of the fungi that attack crops. Our assembly of <i>Fusarium chlamydosporum</i>, isolated from blackberry soil, is the NCBI reference genome for the species.</p>
+      <p><a href="https://doi.org/10.1016/j.dib.2025.111854"><span lang="es">Leer el artículo en Data in Brief, 2025</span><span lang="en">Read the paper in Data in Brief, 2025</span></a></p>
+    </div>
+  </article>
+</section>
+
+<section class="divulgacion" id="video">
+  <a class="video" id="reproductor" data-video="uctUfVK7h7w" href="https://www.youtube.com/watch?v=uctUfVK7h7w" aria-label="Reproducir el video Análisis genético de organismos">
+    <img id="miniatura" src="https://i.ytimg.com/vi/uctUfVK7h7w/maxresdefault.jpg" alt="">
+    <span class="play"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M0 0l20 12L0 24z"/></svg></span>
+  </a>
+  <div>
+    <h2><span lang="es">Nuestra ciencia en video</span><span lang="en">Our science on video</span></h2>
+    <p lang="es">Análisis genético de organismos, un video de divulgación del canal ConCiencia UCR.</p>
+    <p lang="en">Genetic analysis of organisms, an outreach video from the ConCiencia UCR channel. In Spanish.</p>
+    <p><a href="https://www.youtube.com/watch?v=uctUfVK7h7w"><span lang="es">Ver en YouTube</span><span lang="en">Watch on YouTube</span></a></p>
+  </div>
+</section>
+
+<section class="publicaciones" id="publicaciones">
+  <h2><span lang="es">Publicaciones</span><span lang="en">Publications</span></h2>
+  <div id="lista"></div>
+  <button class="mas" id="mas" type="button" aria-expanded="false"><span lang="es">Ver las anteriores a 2023</span><span lang="en">Show papers before 2023</span></button>
+</section>
+
+<section class="equipo" id="equipo">
+  <h2><span lang="es">Equipo</span><span lang="en">Team</span></h2>
+  <div class="pi">
+    <img src="fotos/manuel.jpg" alt="">
+    <div>
+    <h3>José Manuel Villalobos-Escobedo</h3>
+    <p class="cargo"><span lang="es">Profesor investigador y líder del grupo</span><span lang="en">Research professor and group leader</span></p>
+    <p lang="es">Es ingeniero bioquímico por el Instituto Tecnológico de Tuxtla Gutiérrez y doctor en Biotecnología Vegetal por el Cinvestav Irapuato, donde estudió los microRNAs de un hongo filamentoso con Alfredo Herrera-Estrella. Hizo un posdoctorado en la Universidad de California, Berkeley, con Louise Glass, y se incorporó al Tecnológico de Monterrey en 2024.</p>
+    <p lang="en">He trained as a biochemical engineer at the Instituto Tecnológico de Tuxtla Gutiérrez and holds a PhD in Plant Biotechnology from Cinvestav Irapuato, where he studied microRNAs in a filamentous fungus with Alfredo Herrera-Estrella. He was a postdoc with Louise Glass at the University of California, Berkeley, and joined Tecnológico de Monterrey in 2024.</p>
+    <p lang="es">Es Investigador Nacional Nivel I y editor en Scientific Reports.</p>
+    <p lang="en">He is a Level I National Researcher in Mexico and an editor at Scientific Reports.</p>
+    </div>
+  </div>
+  <ul class="integrantes" id="integrantes"></ul>
+  <div class="colabora">
+    <h3><span lang="es">Con quién colaboramos</span><span lang="en">Who we work with</span></h3>
+    <ul>
+      <li>Louise Glass<span>University of California, Berkeley</span></li>
+      <li>Adam Deutschbauer<span>Lawrence Berkeley National Laboratory</span></li>
+      <li>Vayu Hill-Maini<span>Stanford University</span></li>
+      <li>Pablo Cruz-Morales<span>Technical University of Denmark</span></li>
+      <li>Andrés Gatica-Arias<span>Universidad de Costa Rica</span></li>
+      <li>Alfredo Herrera-Estrella<span>Cinvestav Irapuato</span></li>
+      <li>Vianey Olmedo-Monfil<span>Universidad de Guanajuato</span></li>
+      <li>Elva Teresa Aréchiga-Carvajal<span>Universidad Autónoma de Nuevo León</span></li>
+      <li>Nelly Sélem-Mojica<span>UNAM, Morelia</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="galeria" id="galeria">
+  <h2><span lang="es">La vida en el laboratorio</span><span lang="en">Life in the lab</span></h2>
+  <div class="fotos" id="fotos"></div>
+</section>
+</main>
+
+<dialog class="visor" id="visor" aria-label="Foto">
+  <img id="visorFoto" src="data:," alt="">
+  <div>
+    <p id="visorTexto"></p>
+    <button type="button" id="previa"><span lang="es">Anterior</span><span lang="en">Previous</span></button>
+    <button type="button" id="siguiente"><span lang="es">Siguiente</span><span lang="en">Next</span></button>
+    <button type="button" id="cerrar"><span lang="es">Cerrar</span><span lang="en">Close</span></button>
+  </div>
+</dialog>
+
+<footer>
+<section class="contacto" id="contacto">
+  <div>
+    <h2><span lang="es">Trabaja con nosotros</span><span lang="en">Work with us</span></h2>
+    <p lang="es">Si te interesa hacer una tesis, una estancia o un posdoctorado, o quieres proponer una colaboración, escríbenos. Cuéntanos qué pregunta quieres contestar y adjunta tu CV.</p>
+    <p lang="en">If you are interested in a thesis, a research stay or a postdoc, or want to propose a collaboration, write to us. Tell us which question you want to answer and attach your CV.</p>
+    <a class="correo" href="mailto:jose.villalobos@tec.mx">jose.villalobos@tec.mx</a>
+  </div>
+  <address>
+    Institute for Obesity Research<br>Tecnológico de Monterrey<br>Ave. Eugenio Garza Sada 2501<br>64849 Monterrey, N.L., México<br>
+    <a href="https://www.linkedin.com/in/jose-manuel-villalobos-escobedo-b49948213">LinkedIn</a>
+  </address>
+</section>
+</footer>
+
+<script>
+/* ============================================================
+   DATOS QUE PUEDES EDITAR
+   ============================================================ */
+
+/* Para agregar a alguien copia un bloque completo, de { a }, y cámbialo.
+   La foto es opcional y va cuadrada en la carpeta fotos.
+   Lo que va entre *asteriscos* sale en cursivas. */
+const EQUIPO = [
+  {nombre:"Dra. Luisa María Trejo-Alarcón", foto:"fotos/luisa.jpg",
+   es:"Investigadora posdoctoral", en:"Postdoctoral researcher",
+   proyectoEs:"Dirige el proyecto de genómica de *Trichoderma* y estudia cómo responde la cepa T9 a los metales. También investiga cómo interactúan las bacterias aisladas de leche materna con levaduras probióticas.",
+   proyectoEn:"She leads the *Trichoderma* genomics project and studies how strain T9 responds to metals. She also investigates how bacteria isolated from breast milk interact with probiotic yeasts."},
+  {nombre:"Axel Armando Rojero-Hernández", foto:"fotos/axel.jpg",
+   es:"Estudiante de doctorado, coordinador del Data Core", en:"PhD student, Data Core coordinator",
+   proyectoEs:"Analiza 207 metagenomas de población mexicana y construye modelos de aprendizaje de máquina para predecir patrones en el microbioma humano.",
+   proyectoEn:"He analyzes 207 metagenomes from the Mexican population and builds machine learning models to predict patterns in the human microbiome."},
+  {nombre:"José T. Otero-Pappatheodorou", foto:"fotos/jose.jpg",
+   es:"Estudiante de doctorado, coordinador del Data Core", en:"PhD student, Data Core coordinator",
+   proyectoEs:"Estudia los microbios de las bebidas fermentadas y con ellos construye comunidades sintéticas altamente funcionales.",
+   proyectoEn:"He studies the microbes in fermented beverages and uses them to build highly functional synthetic communities."},
+  {nombre:"Juan Eduardo Gris-Gómez", foto:"fotos/eduardo.jpg",
+   es:"Estudiante de doctorado", en:"PhD student",
+   proyectoEs:"Adapta *Saccharomyces boulardii* a altas concentraciones de peróxido mediante evolución en el laboratorio y prueba si así funciona mejor frente a patógenos.",
+   proyectoEn:"He adapts *Saccharomyces boulardii* to high peroxide concentrations through laboratory evolution and tests whether this improves its performance against pathogens."}
+];
+
+/* Galería. Pon la foto en la carpeta fotos y agrega una línea.
+   proporcion es el ancho dividido entre el alto. */
+const FOTOS = [
+  {archivo:"fotos/laboratorio.jpg", proporcion:.75, es:"Trabajo con cajas Petri en la campana", en:"Working with Petri dishes in the hood"},
+  {archivo:"fotos/reunion.jpg", proporcion:1.33, es:"Reunión de grupo", en:"Group meeting"},
+  {archivo:"fotos/poster.jpg", proporcion:.75, es:"Presentación de un póster del laboratorio", en:"Presenting a lab poster"},
+  {archivo:"fotos/boliche.jpg", proporcion:1.34, es:"Tarde de boliche", en:"Bowling afternoon"},
+  {archivo:"fotos/cena.jpg", proporcion:1.60, es:"Cena del grupo", en:"Group dinner"}
+];
+
+/* Para agregar un artículo copia una línea. El orden dentro del año es el de esta lista. */
+const ARTICULOS = [
+  {anio:2026, titulo:"Barcoded mutant library enables high-throughput functional genomics in a filamentous fungus", autores:"Huberman LB, Villalobos-Escobedo JM, Skerker JM, Shi R, Rico-Ramírez AM, Adams CA, Arkin AP, Deutschbauer AM, Glass NL", revista:"PNAS 123(35), e2616888123", doi:"10.1073/pnas.2616888123"},
+  {anio:2026, titulo:"MIBiG 5.0: advancing biosynthetic gene cluster curation through global collaboration", autores:"MIBiG Consortium, incl. Villalobos-Escobedo JM", revista:"Nucleic Acids Research", doi:"10.1093/nar/gkag1161"},
+  {anio:2026, titulo:"Genome-resolved metagenomics of traditional fermented beverages reveals biosynthetic diversity and informs the rational in silico design of probiotic synthetic communities", autores:"Trejo-Gaytán A, Rojero-Hernández AA, Otero-Pappatheodorou JT, Gris-Gómez JE, Venegas-Regin CO, Pichardo-Casas I, Gatica-Arias A, Villalobos-Escobedo JM", revista:"bioRxiv, preprint", doi:"10.64898/2026.07.22.740150"},
+  {anio:2026, titulo:"Organic acids counteract the determinate root development induced by phosphate deprivation in Arabidopsis thaliana", autores:"Corona-Sánchez I, López-Bucio J, Villalobos-Escobedo JM, Vázquez-Fuentes S, Campos-García J, Reyes de la Cruz H, López-Bucio JS", revista:"Plant Signaling & Behavior 21(1), 2662710", doi:"10.1080/15592324.2026.2662710"},
+  {anio:2026, titulo:"Genomic and metabolomic insights into Trichoderma harzianum T9, a resilient biocontrol fungus from arid environments", autores:"Vargas-Gasca F, Pola-Sánchez E, García-Lartigue AV, Gomez-Vargas AD, Cruz-Morales P, de Carvalho AC, Rago D, Ahonen L, Aréchiga-Carvajal ET, Villalobos-Escobedo JM, Olmedo-Monfil V", revista:"Scientific Reports 16, 3442", doi:"10.1038/s41598-025-33347-2"},
+  {anio:2025, titulo:"Hybrid de novo genome assembly data and comparative genomics of Fusarium chlamydosporum isolated from infected blackberry fields", autores:"Pashkov A, Martínez-Hernández JP, Herrera-Estrella A, Cruz-Morales P, Selem-Mojica N, Villalobos-Escobedo JM", revista:"Data in Brief 61, 111854", doi:"10.1016/j.dib.2025.111854"},
+  {anio:2025, titulo:"Transcriptomics of Pseudomonas aeruginosa PA14 upon deletion of the sigma factor RpoS", autores:"Salazar-Garcia LM, Villalobos-Escobedo JM", revista:"Microbiology Resource Announcements 14(7), e0043325", doi:"10.1128/mra.00433-25"},
+  {anio:2025, titulo:"Transcriptomic and genetic analysis reveals a Zn2Cys6 transcription factor specifically required for conidiation in submerged cultures of Thermothelomyces thermophilus", autores:"Drescher F, Li Y, Villalobos-Escobedo JM, Haefner S, Huberman LB, Glass NL", revista:"mBio 16(1), e0311124", doi:"10.1128/mbio.03111-24"},
+  {anio:2024, titulo:"Neurospora intermedia from a traditional fermented food enables waste-to-food conversion", autores:"Maini Rekdal V, Villalobos-Escobedo JM, Rodriguez-Valeron N, et al., Cruz-Morales P, Keasling JD", revista:"Nature Microbiology 9(10), 2666-2683", doi:"10.1038/s41564-024-01799-3"},
+  {anio:2024, titulo:"RNA-Seq Data Analysis: A Practical Guide for Model and Non-Model Organisms", autores:"Pola-Sánchez E, Hernández-Martínez KM, Pérez-Estrada R, Sélem-Mójica N, Simpson J, Abraham-Juárez MJ, Herrera-Estrella A, Villalobos-Escobedo JM", revista:"Current Protocols 4(5), e1054", doi:"10.1002/cpz1.1054"},
+  {anio:2024, titulo:"Argonaute and Dicer are essential for communication between Trichoderma atroviride and fungal hosts during mycoparasitism", autores:"Enriquez-Felix EE, Pérez-Salazar C, Rico-Ruiz JG, Calheiros de Carvalho A, Cruz-Morales P, Villalobos-Escobedo JM, Herrera-Estrella A", revista:"Microbiology Spectrum 12(4), e0316523", doi:"10.1128/spectrum.03165-23"},
+  {anio:2023, titulo:"Genome-wide fitness profiling reveals molecular mechanisms that bacteria use to interact with Trichoderma atroviride exometabolites", autores:"Villalobos-Escobedo JM, Mercado-Esquivias MB, Adams C, Kauffman WB, Malmstrom RR, Deutschbauer AM, Glass NL", revista:"PLoS Genetics 19(8), e1010909", doi:"10.1371/journal.pgen.1010909"},
+  {anio:2022, titulo:"Trichoderma atroviride hyphal regeneration and conidiation depend on cell-signaling processes regulated by a microRNA-like RNA", autores:"Villalobos-Escobedo JM, Martínez-Hernández JP, Pelagio-Flores R, González-De la Rosa PM, Carreras-Villaseñor N, Abreu-Goodger C, Herrera-Estrella AH", revista:"Microbial Genomics 8(10)", doi:"10.1099/mgen.0.000869"},
+  {anio:2021, titulo:"A Global Analysis of Photoreceptor-Mediated Transcriptional Changes Reveals the Intricate Relationship Between Central Metabolism and DNA Repair in the Filamentous Fungus Trichoderma atroviride", autores:"Pola-Sánchez E, Villalobos-Escobedo JM, Carreras-Villaseñor N, Martínez-Hernández P, Beltrán-Hernández EB, Esquivel-Naranjo EU, Herrera-Estrella A", revista:"Frontiers in Microbiology 12, 724676", doi:"10.3389/fmicb.2021.724676"},
+  {anio:2020, titulo:"The fungal NADPH oxidase is an essential element for the molecular dialog between Trichoderma and Arabidopsis", autores:"Villalobos-Escobedo JM, Esparza-Reynoso S, Pelagio-Flores R, López-Ramírez F, Ruiz-Herrera LF, López-Bucio J, Herrera-Estrella A", revista:"The Plant Journal 103(6), 2178-2192", doi:"10.1111/tpj.14891"},
+  {anio:2018, titulo:"Danger signals activate a putative innate immune system during regeneration in a filamentous fungus", autores:"Medina-Castellanos E, Villalobos-Escobedo JM, Riquelme M, Read ND, Abreu-Goodger C, Herrera-Estrella A", revista:"PLoS Genetics 14(11), e1007390", doi:"10.1371/journal.pgen.1007390"},
+  {anio:2017, titulo:"A Ras GTPase associated protein is involved in the phototropic and circadian photobiology responses in fungi", autores:"Polaino S, Villalobos-Escobedo JM, Shakya VPS, et al., Herrera-Estrella A, Idnurm A", revista:"Scientific Reports 7, 44790", doi:"10.1038/srep44790"},
+  {anio:2016, titulo:"Global transcriptional analysis suggests Lasiodiplodia theobromae pathogenicity factors involved in modulation of grapevine defensive response", autores:"Paolinelli-Alfonso M, Villalobos-Escobedo JM, Rolshausen P, Herrera-Estrella A, Galindo-Sánchez C, López-Hernández JF, Hernandez-Martinez R", revista:"BMC Genomics 17, 615", doi:"10.1186/s12864-016-2952-3"},
+  {anio:2016, titulo:"Expansion of Signal Transduction Pathways in Fungi by Extensive Genome Duplication", autores:"Corrochano LM, Kuo A, Marcet-Houben M, Polaino S, Salamov A, Villalobos-Escobedo JM, et al., Grigoriev IV", revista:"Current Biology 26(12), 1577-1584", doi:"10.1016/j.cub.2016.04.038"},
+  {anio:2016, titulo:"The interaction of fungi with the environment orchestrated by RNAi", autores:"Villalobos-Escobedo JM, Herrera-Estrella A, Carreras-Villaseñor N", revista:"Mycologia 108(3), 556-571", doi:"10.3852/15-246"},
+  {anio:2013, titulo:"Rhizobium calliandrae sp. nov., Rhizobium mayense sp. nov. and Rhizobium jaguaris sp. nov., rhizobial species nodulating the medicinal legume Calliandra grandiflora", autores:"Rincón-Rosales R, Villalobos-Escobedo JM, Rogel MA, Martinez J, Ormeño-Orrillo E, Martínez-Romero E", revista:"International Journal of Systematic and Evolutionary Microbiology 63, 3423-3429", doi:"10.1099/ijs.0.048249-0"},
+  {anio:2013, titulo:"The RNAi machinery regulates growth and development in the filamentous fungus Trichoderma atroviride", autores:"Carreras-Villaseñor N, Esquivel-Naranjo EU, Villalobos-Escobedo JM, Abreu-Goodger C, Herrera-Estrella A", revista:"Molecular Microbiology 89(1), 96-112", doi:"10.1111/mmi.12261"}
+];
+const ANIO_VISIBLE = 2023;   /* los artículos anteriores quedan detrás del botón */
+
+/* ============================================================
+   De aquí en adelante no hace falta tocar nada
+   ============================================================ */
+const $ = id => document.getElementById(id);
+const crea = (tag, texto, clase) => { const e = document.createElement(tag); if (texto) e.textContent = texto; if (clase) e.className = clase; return e; };
+
+const bilingue = (clase, es, en) => {
+  const c = crea("p", "", clase);
+  [["es", es], ["en", en]].forEach(([l, t]) => {
+    const s = crea("span"); s.lang = l;
+    t.split("*").forEach((x, i) => s.append(i % 2 ? crea("i", x) : x));
+    c.append(s);
+  });
+  return c;
+};
+EQUIPO.forEach(p => {
+  const li = crea("li"), d = crea("div");
+  if (p.foto) { const i = crea("img"); i.src = p.foto; i.alt = ""; i.loading = "lazy"; li.append(i); }
+  d.append(crea("h3", p.nombre), bilingue("cargo", p.es, p.en), bilingue("", p.proyectoEs, p.proyectoEn));
+  li.append(d); $("integrantes").append(li);
+});
+
+[...new Set(ARTICULOS.map(a => a.anio))].sort((a, b) => b - a).forEach(anio => {
+  const g = crea("div", "", "anio"), ul = crea("ul");
+  g.append(crea("h3", String(anio)), ul);
+  if (anio < ANIO_VISIBLE) { g.hidden = true; g.style.display = "none"; g.dataset.viejo = ""; }
+  ARTICULOS.filter(a => a.anio === anio).forEach(a => {
+    const li = crea("li"), t = crea("a", a.titulo), au = crea("span", "", "autores");
+    t.href = "https://doi.org/" + a.doi;
+    a.autores.split(/(Villalobos-Escobedo JM)/).forEach(s => au.append(s === "Villalobos-Escobedo JM" ? crea("b", s) : s));
+    li.append(t, au, crea("span", a.revista, "revista")); ul.append(li);
+  });
+  $("lista").append(g);
+});
+$("mas").onclick = () => {
+  const v = document.querySelectorAll("[data-viejo]");
+  v.forEach(g => { g.hidden = false; g.style.display = ""; });
+  $("mas").remove();
+  const l = v[0].querySelector("a"); l.focus({preventScroll:true});
+};
+
+/* Galería y visor */
+let actual = 0;
+const enIdioma = o => o[document.documentElement.lang] || o.es;
+function muestra(i) {
+  actual = (i + FOTOS.length) % FOTOS.length; const f = FOTOS[actual];
+  $("visorFoto").src = f.archivo; $("visorFoto").alt = enIdioma(f); $("visorTexto").textContent = enIdioma(f);
+}
+FOTOS.forEach((f, i) => {
+  const b = crea("button"), im = crea("img");
+  b.type = "button"; b.style.cssText = `flex:${f.proporcion * 100} 1 ${f.proporcion * 20}rem;aspect-ratio:${f.proporcion}`;
+  im.src = f.archivo; im.alt = f.es; im.loading = "lazy"; b.append(im);
+  b.onclick = () => { muestra(i); $("visor").showModal(); };
+  $("fotos").append(b);
+});
+$("previa").onclick = () => muestra(actual - 1);
+$("siguiente").onclick = () => muestra(actual + 1);
+$("cerrar").onclick = () => $("visor").close();
+$("visor").onclick = e => { if (e.target === $("visor")) $("visor").close(); };
+$("visor").onkeydown = e => { if (e.key === "ArrowLeft") muestra(actual - 1); if (e.key === "ArrowRight") muestra(actual + 1); };
+
+/* El video se carga desde YouTube solo cuando alguien lo reproduce.
+   Si la página se abre como archivo local, el enlace lleva a YouTube. */
+const mini = $("miniatura"), menor = () => { mini.onerror = () => mini.remove(); mini.onload = null; mini.src = "https://i.ytimg.com/vi/" + $("reproductor").dataset.video + "/hqdefault.jpg"; };
+mini.onerror = menor;
+mini.onload = () => { if (mini.naturalWidth <= 120) menor(); };
+if (mini.complete && mini.naturalWidth > 0 && mini.naturalWidth <= 120) menor();
+$("reproductor").onclick = e => {
+  if (!location.protocol.startsWith("http") || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  const caja = crea("div", "", "video"), f = crea("iframe");
+  f.src = "https://www.youtube-nocookie.com/embed/" + $("reproductor").dataset.video + "?autoplay=1&rel=0";
+  f.title = "Análisis genético de organismos"; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
+  f.referrerPolicy = "strict-origin-when-cross-origin";
+  caja.append(f); $("reproductor").replaceWith(caja); f.focus();
+};
+
+function idioma(l) { document.documentElement.lang = l; document.querySelectorAll("#fotos img").forEach((im, i) => im.alt = FOTOS[i][l]); try { localStorage.setItem("idioma", l); } catch (e) {} }
+$("idioma").onclick = () => idioma(document.documentElement.lang === "es" ? "en" : "es");
+try { const g = localStorage.getItem("idioma"); if (g === "en") idioma("en"); } catch (e) {}
+
+/* Colonia de Trichoderma. Las hifas avanzan y se ramifican desde el centro.
+   Cada pulso de luz marca el frente de crecimiento y ahí aparecen las conidias. */
+(() => {
+  const cv = $("placa"), N = 1200, C = N / 2, BORDE = 545;
+  cv.width = cv.height = N;
+  const x = cv.getContext("2d");
+  let puntas, frente, anillos, ocup, cuadro, vivo;
+  const quieto = matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+  function siembra() {
+    x.clearRect(0, 0, N, N);
+    x.beginPath(); x.arc(C, C, BORDE + 22, 0, 7); x.fillStyle = "#1c4a8c"; x.fill();
+    x.lineWidth = 5; x.strokeStyle = "#ffffff55"; x.stroke();
+    x.beginPath(); x.arc(C, C, BORDE + 8, 0, 7); x.lineWidth = 1.5; x.strokeStyle = "#ffffff30"; x.stroke();
+    puntas = []; anillos = []; ocup = new Uint8Array(400 * 400); frente = 0; cuadro = 0; vivo = true;
+    for (let i = 0; i < 60; i++) { const a = i / 60 * 6.283 + Math.random() * .1; puntas.push({x:C, y:C, a, v:1.5 + Math.random() * .35}); }
+  }
+  function paso() {
+    cuadro++;
+    const nuevas = [];
+    x.lineCap = "round"; x.lineWidth = 1.25; x.strokeStyle = "rgba(238,245,238,.42)"; x.beginPath();
+    for (const p of puntas) {
+      const radial = Math.atan2(p.y - C, p.x - C), r0 = Math.hypot(p.x - C, p.y - C);
+      let d = r0 > 6 ? radial - p.a : 0; d = Math.atan2(Math.sin(d), Math.cos(d));
+      p.a += (Math.random() - .5) * .22 + d * .035;
+      const nx = p.x + Math.cos(p.a) * p.v, ny = p.y + Math.sin(p.a) * p.v;
+      x.moveTo(p.x, p.y); x.lineTo(nx, ny); p.x = nx; p.y = ny;
+      const r = Math.hypot(nx - C, ny - C);
+      if (r > BORDE) continue;
+      if (r > frente) frente = r;
+      const k = (ny / 3 | 0) * 400 + (nx / 3 | 0);
+      if (ocup[k] > 14 && r < frente - 30) continue;
+      ocup[k]++;
+      nuevas.push(p);
+      if (nuevas.length < 1100 && Math.random() < .021) nuevas.push({x:nx, y:ny, a:p.a + (Math.random() < .5 ? -1 : 1) * (.45 + Math.random() * .5), v:p.v * (.9 + Math.random() * .13)});
+    }
+    x.stroke(); puntas = nuevas;
+    for (const a of anillos) {
+      if (a.espera-- > 0 || a.quedan <= 0) continue;
+      for (let i = 0; i < 70; i++) {
+        const t = Math.random() * 6.283, g = (Math.random() + Math.random() + Math.random() - 1.5) * 34;
+        if (Math.sin(t * 9 + a.f) + Math.sin(t * 23 + a.f * 2) + Math.random() * 2.6 < -.1) continue;
+        const r = a.r + g + Math.sin(t * 5 + a.f) * 5; if (r > BORDE - 2) continue;
+        x.fillStyle = ["#8fbf6a", "#6fa553", "#a9cf7f", "#4f8a45"][Math.random() * 4 | 0];
+        x.globalAlpha = .8; x.beginPath(); x.arc(C + Math.cos(t) * r, C + Math.sin(t) * r, .9 + Math.random() * 2.1, 0, 7); x.fill();
+      }
+      x.globalAlpha = 1; a.quedan--;
+    }
+    vivo = puntas.length > 0 || anillos.some(a => a.quedan > 0);
+  }
+  const anillo = () => anillos.push({r:Math.max(frente - 12, 20), espera:35, quedan:75, f:Math.random() * 6});
+  const automatico = () => { if (cuadro === 105 || cuadro === 225) anillo(); };
+  let solo = true, corre = false, previsto = -1;
+  function ciclo() { if (solo) automatico(); if (cuadro === previsto) anillo(); paso(); if (vivo) requestAnimationFrame(ciclo); else corre = false; }
+  function arranca() { if (!corre) { corre = true; requestAnimationFrame(ciclo); } }
+  function completa(pulsos) { while (vivo && cuadro < 900) { if (pulsos.includes(cuadro)) anillo(); paso(); } }
+
+  siembra();
+  if (quieto) completa([105, 225]); else arranca();
+
+  $("pulso").onclick = () => {
+    if (quieto) { siembra(); completa([60 + Math.random() * 90 | 0, 190 + Math.random() * 80 | 0]); return; }
+    solo = false;
+    let nueva = false;
+    if (frente > BORDE - 25) { siembra(); nueva = true; }   /* placa llena, se siembra otra */
+    const d = $("destello"); d.classList.remove("si"); void d.offsetWidth; d.classList.add("si");
+    if (nueva) previsto = 80; else anillo();
+    arranca();
+  };
+})();
+</script>
+</body>
+</html>
